@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pra Você 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page1">
+  <!-- Mesmo player em TODAS as páginas (mesmo caminho relativo) -->
+  <audio id="bgm" preload="auto" playsinline>
+    <source src="music/river_flows_in_you.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="content">
+    <h1>Pra Você 💖</h1>
+    <p>Isso não é nem um pedacinho do quanto eu sou grato por ter você na minha vida amor.</p>
+
+    <!-- O clique toca a música (gesto do usuário) e depois navega -->
+    <button onclick="nextPage('page2.html')">
+      Clique pra avançar 💌
+    </button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

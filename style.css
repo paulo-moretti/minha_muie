@@ -1,0 +1,161 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Permite rolagem vertical no mobile; evita corte de conteúdo */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe6eb, #ffc4d6);
+  overflow-x: hidden; /* só esconde rolagem horizontal */
+}
+
+.content {
+  max-width: 600px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease;
+}
+
+h1, h2 {
+  color: #e63973;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  font-size: 1.1em;
+}
+
+button {
+  background: #e63973;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #d12f67;
+}
+
+/* Corações da página 2 */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 22px;
+  color: #e63973;
+  animation: fall linear;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Cartão final (página 3) — mobile-first */
+.card-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  margin: 16px;
+  width: min(680px, 100%);
+  animation: fadeIn 1s ease;
+}
+
+.foto-wrap {
+  width: 100%;
+  margin: 0;
+}
+
+.foto-final {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;        /* garante caber na tela no mobile */
+  object-fit: contain;     /* não corta a imagem */
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  animation: float 6s ease-in-out infinite; /* movimento suave no celular */
+}
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* legenda abaixo da foto */
+.caption {
+  margin-top: 12px;
+  font-weight: 600;
+  color: #e63973;
+  font-size: 1.05rem;
+}
+
+/* remove efeito hover da página 3 (não existe no mobile) */
+.page3 .foto-final:hover {
+  transform: none;
+  filter: none;
+}
+
+.musica { position: absolute; top: 20px; left: 20px; }
+
+/* Botão “Tocar” (aparece só se precisar) */
+.play-btn[hidden] { display: none !important; }
+.play-btn {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: #e63973;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  cursor: pointer;
+}
+.play-btn:active { transform: translateX(-50%) scale(0.98); }
+
+/* Ajustes para telas pequenas */
+@media (max-width: 600px) {
+  .content {
+    margin: 20px;
+    padding: 24px;
+  }
+  .card-final {
+    margin: 12px;
+    padding: 16px;
+    gap: 12px;
+  }
+  .foto-final { max-height: 65vh; }
+  .caption { font-size: 1rem; }
+}
+
+/* efeito de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
